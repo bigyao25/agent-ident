@@ -12,13 +12,13 @@ with the same version number (`spec/versioning.md`).
   workflow.
 - Configure **Trusted Publishing** (no long-lived tokens):
   - crates.io: crate settings → Trusted Publishing → add GitHub repository
-    `bigyao25/agent-ident`, workflow `release.yml`, environment `crates-io`.
+    `hy-ty/agent-ident`, workflow `release.yml`, environment `crates-io`.
     For the very first publish, crates.io requires the crate to exist: either
     publish 0.1.0 once from a maintainer machine with a short-lived,
     publish-only token that is revoked immediately afterwards, or use the
     pending-publisher flow if available.
   - PyPI: project settings (or "pending publisher" for a new project) → add
-    GitHub publisher `bigyao25/agent-ident`, workflow `release.yml`,
+    GitHub publisher `hy-ty/agent-ident`, workflow `release.yml`,
     environment `pypi`.
 - Never store registry tokens in the repository or in repository secrets.
 

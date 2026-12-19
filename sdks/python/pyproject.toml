@@ -22,7 +22,7 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/bigyao25/agent-ident"
+Repository = "https://github.com/hy-ty/agent-ident"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]
