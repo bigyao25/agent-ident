@@ -1,6 +1,6 @@
 [package]
 name = "agent-ident"
-version = "0.1.0"
+version = "0.2.0"
 description = "Identify AI coding agents, desktop clients, SDKs and HTTP libraries from request headers, for observability."
 keywords = ["user-agent", "llm", "observability", "gateway", "classification"]
 categories = ["parser-implementations", "web-programming"]

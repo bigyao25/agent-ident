@@ -3,7 +3,7 @@
 Identify AI coding agents, desktop clients, SDKs and HTTP libraries from HTTP
 request headers. Pure Python, no dependencies, CPython 3.10+ and PyPy.
 
-> Status: under development for 0.1.0. The public API is described in
+> Status: under development for 0.2.0. The public API is described in
 > `spec/sdk.md` of the repository.
 
 Results are for observability only. Headers can be forged; never use the

@@ -81,7 +81,7 @@ it within a week with a patch release (`spec/versioning.md` §3).
 ## Start the next development cycle
 
 Once all intended packages are published and verified, promptly bump the
-package and ruleset versions together, set `released_at` back to `null` in
+package and ruleset versions together, remove `released_at` from
 the manifest, and start an unreleased changelog section. Regenerate the
 manifest and SDK data as described above. In a full clone, a normal
 `cargo xtask release-check` rejects the just-published version while its
