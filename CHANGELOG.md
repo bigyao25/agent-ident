@@ -7,6 +7,45 @@ API and Evidence.
 
 ## [Unreleased]
 
+### Rules
+
+- Added Claude Code (app `claude.code`, category `coding_agent`) with three
+  surfaces and the Claude Agent SDK (sdk `claude_agent_sdk`): five rules, all
+  anchored on the `claude-cli` User-Agent product. The ruleset now has 54
+  rules over 21 apps, 10 SDKs and 10 HTTP libraries.
+  - `claude.code.ua` (medium): app, version from the product suffix (the
+    engine version).
+  - `claude.code.cli` (high): surface `cli` for comments starting
+    `external, cli`.
+  - `claude.code.sdk_cli` (medium): surface `headless` for comments starting
+    `external, sdk-cli`.
+  - `claude.code.claude_desktop_3p` (high): surface `desktop` for comments
+    starting `external, claude-desktop-3p`.
+  - `claude.agent_sdk.ua` (high): sdk, version from an `agent-sdk/<version>`
+    field at position three or later; no language is reported.
+- Built-in rules use the `comment_fields` and `comment_item` operators again,
+  so `data/manifest.json` lists them.
+
+### Behavior changes
+
+- Requests whose User-Agent contains a `claude-cli/<version>` product token
+  were `unknown` and are now `matched` with app `claude.code`. A surface is
+  reported only for the three entry points above. Other entry points,
+  including `claude-desktop` and `local-agent`, report no surface.
+- All 222 existing fixtures keep their results. 28 fixtures were added: four
+  captured positives and 24 synthetic boundary, conflict and near-miss cases.
+
+### API
+
+- The Rust and Python APIs are unchanged.
+
+### Evidence
+
+- New verified source `maintainer-loopback-2026-12`: a maintainer loopback
+  capture of Claude Code 2.1.353 (interactive and `-p`), the Claude Agent SDK
+  for Python 0.2.200 and Claude for Mac 19.39161.4 in third-party gateway
+  mode. 51 sources, all verified.
+
 ## [0.2.0] - 2026-12-20
 
 The repository moved from `bigyao25/agent-ident` to
