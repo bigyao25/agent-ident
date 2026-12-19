@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bigyao25/agent-ident/schema/products.schema.json",
+  "title": "agent-ident product (one JSONL line)",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}\\.[a-z][a-z0-9_]{0,63}$"
+        },
+        "kind": {
+          "const": "app"
+        },
+        "brand": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "product": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vendor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "homepage": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deprecated": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "since": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "replaced_by": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "since"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "brand",
+        "product",
+        "category",
+        "name"
+      ],
+      "description": "id must equal brand + '.' + product; category must be listed in vocab.categories."
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "kind": {
+          "const": "sdk"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "stainless_lang": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[\\x20-\\x7e]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vendor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "homepage": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deprecated": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "since": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "replaced_by": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "since"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "kind": {
+          "const": "http"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vendor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "homepage": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deprecated": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "since": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "replaced_by": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "since"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ]
+    }
+  ]
+}

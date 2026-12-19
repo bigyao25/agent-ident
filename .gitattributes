@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.jsonl text eol=lf
+*.json text eol=lf
+sdks/rust/src/generated/** linguist-generated=true
+sdks/python/src/agent_ident/_data/** linguist-generated=true

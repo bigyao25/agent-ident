@@ -1,0 +1,102 @@
+{
+  "categories": [
+    "automation",
+    "browser",
+    "chat_client",
+    "coding_agent",
+    "ide",
+    "proxy"
+  ],
+  "surfaces": [
+    "api",
+    "cli",
+    "desktop",
+    "headless",
+    "ide",
+    "web"
+  ],
+  "languages": [
+    "go",
+    "java",
+    "js",
+    "python"
+  ],
+  "environment": {
+    "os": {
+      "android": [
+        "Android"
+      ],
+      "freebsd": [
+        "FreeBSD"
+      ],
+      "ios": [
+        "iOS"
+      ],
+      "linux": [
+        "Linux"
+      ],
+      "macos": [
+        "MacOS"
+      ],
+      "openbsd": [
+        "OpenBSD"
+      ],
+      "windows": [
+        "Windows"
+      ]
+    },
+    "arch": {
+      "arm": [
+        "arm"
+      ],
+      "arm64": [
+        "arm64"
+      ],
+      "x32": [
+        "x32"
+      ],
+      "x64": [
+        "x64"
+      ]
+    },
+    "runtime": {
+      "bun": [
+        "bun"
+      ],
+      "cpython": [
+        "CPython"
+      ],
+      "deno": [
+        "deno"
+      ],
+      "node": [
+        "node"
+      ],
+      "pypy": [
+        "PyPy"
+      ]
+    }
+  },
+  "generic_names": [
+    "AppleWebKit",
+    "Chrome",
+    "Codex",
+    "Desktop",
+    "Electron",
+    "Firefox",
+    "Go",
+    "Java",
+    "JS",
+    "Mozilla",
+    "node",
+    "Node",
+    "Python",
+    "Safari"
+  ],
+  "header_app_allowlist": [
+    {
+      "header": "originator",
+      "value": "Codex Desktop"
+    }
+  ]
+}

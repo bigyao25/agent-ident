@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "ruleset_version": "0.1.0",
+  "released_at": "2026-12-19",
+  "operators": [
+    "comment_eq",
+    "comment_ne",
+    "header_eq",
+    "ua_lead",
+    "ua_product"
+  ],
+  "version_syntax": "semverish_v1",
+  "files": {
+    "vocab.json": "sha256:5c9c1a523f6b8b230d043ebaae45243606f51622580ef193f0e3ae919028a583",
+    "products.jsonl": "sha256:dccf997af136acca86b9ab55a473e2b2a73e46d98027f70485b8123f0664a18a",
+    "rules.jsonl": "sha256:1e64ae60911c06684b7dabdd689c8c311113455148fb4d5f72a24fddac52e5e2",
+    "sources.jsonl": "sha256:0b8cf0a5ead8d72a89048afe36f98bf122a94bce2a998692950d22e0a0759039"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bigyao25/agent-ident/schema/manifest.schema.json",
+  "title": "agent-ident manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "ruleset_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "released_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "operators": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ua_product",
+          "comment_eq",
+          "comment_ne",
+          "comment_fields",
+          "comment_item",
+          "ua_lead",
+          "header_eq"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "version_syntax": {
+      "const": "semverish_v1"
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vocab.json": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "products.jsonl": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "rules.jsonl": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "sources.jsonl": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "vocab.json",
+        "products.jsonl",
+        "rules.jsonl",
+        "sources.jsonl"
+      ]
+    }
+  },
+  "required": [
+    "format_version",
+    "ruleset_version",
+    "operators",
+    "version_syntax",
+    "files"
+  ],
+  "description": "released_at is absent on unreleased snapshots and set when a release is cut."
+}

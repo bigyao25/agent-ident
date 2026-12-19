@@ -1,0 +1,6 @@
+# Day-to-day toolchain. CI selects each matrix toolchain via RUSTUP_TOOLCHAIN,
+# which takes precedence over this file.
+[toolchain]
+channel = "stable"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

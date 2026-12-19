@@ -1,0 +1,8 @@
+# Data and test vectors need a maintainer review.
+*               @bigyao25
+/data/          @bigyao25
+/fixtures/      @bigyao25
+/spec/          @bigyao25
+/sdks/rust/     @bigyao25
+/sdks/python/   @bigyao25
+/.github/       @bigyao25

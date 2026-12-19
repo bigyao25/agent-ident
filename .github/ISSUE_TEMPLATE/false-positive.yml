@@ -1,0 +1,34 @@
+name: Wrong identification
+description: A request is identified as the wrong client, or a known client is missed.
+labels: [false-positive]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only public information, please. Share the smallest header fragment that reproduces the problem.
+  - type: textarea
+    id: headers
+    attributes:
+      label: Header values
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: Result you got (JSON)
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: agent-ident version and SDK (Rust or Python)
+    validations:
+      required: true

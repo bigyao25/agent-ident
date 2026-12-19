@@ -1,0 +1,35 @@
+name: New client
+description: Propose identifying a client that is not recognised yet.
+labels: [new-client]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only public information, please. Do not paste requests or logs from systems you do not own, credentials, ids, prompts or internal host names.
+  - type: input
+    id: client
+    attributes:
+      label: Client name and homepage
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Client version you checked
+    validations:
+      required: true
+  - type: textarea
+    id: headers
+    attributes:
+      label: Header values
+      description: Only User-Agent, originator, x-app or x-stainless-* values. Replace anything personal with placeholders.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link to the client's source code at a pinned commit, vendor documentation, or describe your own loopback capture.
+    validations:
+      required: true

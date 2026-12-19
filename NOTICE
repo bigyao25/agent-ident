@@ -1,0 +1,16 @@
+agent-ident
+Copyright (c) 2026 bigyao25
+
+Code (sdks/, xtask/) is licensed under either of
+  * Apache License, Version 2.0 (LICENSE-APACHE)
+  * MIT license (LICENSE-MIT)
+at your option.
+
+Data, test vectors, schemas and specification text (data/, fixtures/,
+schema/, spec/) are dedicated to the public domain under CC0-1.0
+(LICENSES/CC0-1.0.txt).
+
+The data records factual HTTP header strings observed in, or documented by,
+third-party clients. Each record cites its source in data/sources.jsonl. No
+third-party code is included. Product names are trademarks of their
+respective owners and are used only to identify those products.

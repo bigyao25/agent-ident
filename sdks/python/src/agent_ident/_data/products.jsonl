@@ -1,0 +1,39 @@
+{"id":"aiohttp","kind":"http","name":"aiohttp"}
+{"id":"anthropic_go","kind":"sdk","name":"Anthropic Go","vendor":"Anthropic","language":"go"}
+{"id":"anthropic_java","kind":"sdk","name":"Anthropic Java","vendor":"Anthropic","language":"java"}
+{"id":"anthropic_js","kind":"sdk","name":"Anthropic JS/TS","vendor":"Anthropic","language":"js","stainless_lang":"js"}
+{"id":"anthropic_python","kind":"sdk","name":"Anthropic Python","vendor":"Anthropic","language":"python","stainless_lang":"python"}
+{"id":"anythingllm.anythingllm","kind":"app","name":"AnythingLLM","brand":"anythingllm","product":"anythingllm","vendor":"Mintplex Labs","category":"chat_client","homepage":"https://github.com/Mintplex-Labs/anything-llm"}
+{"id":"axios","kind":"http","name":"axios"}
+{"id":"bun","kind":"http","name":"Bun fetch"}
+{"id":"charm.crush","kind":"app","name":"Crush","brand":"charm","product":"crush","vendor":"Charm","category":"coding_agent","homepage":"https://github.com/charmbracelet/crush"}
+{"id":"chatbox.chatbox","kind":"app","name":"Chatbox","brand":"chatbox","product":"chatbox","category":"chat_client","homepage":"https://github.com/chatboxai/chatbox"}
+{"id":"cherry_studio.cherry_studio","kind":"app","name":"Cherry Studio","brand":"cherry_studio","product":"cherry_studio","category":"chat_client","homepage":"https://github.com/CherryHQ/cherry-studio"}
+{"id":"cline.cline","kind":"app","name":"Cline","brand":"cline","product":"cline","category":"coding_agent","homepage":"https://github.com/cline/cline"}
+{"id":"codex.codex","kind":"app","name":"Codex","brand":"codex","product":"codex","vendor":"OpenAI","category":"coding_agent","homepage":"https://github.com/openai/codex"}
+{"id":"continue.continue","kind":"app","name":"Continue","brand":"continue","product":"continue","category":"coding_agent","homepage":"https://github.com/continuedev/continue"}
+{"id":"copilot.chat","kind":"app","name":"GitHub Copilot Chat","brand":"copilot","product":"chat","vendor":"GitHub","category":"coding_agent"}
+{"id":"curl","kind":"http","name":"curl"}
+{"id":"go_http_client","kind":"http","name":"Go net/http"}
+{"id":"google_genai","kind":"sdk","name":"Google Gen AI SDK","vendor":"Google"}
+{"id":"hermes.hermes_agent","kind":"app","name":"Hermes Agent","brand":"hermes","product":"hermes_agent","vendor":"Nous Research","category":"automation","homepage":"https://github.com/NousResearch/hermes-agent"}
+{"id":"httpx","kind":"http","name":"HTTPX"}
+{"id":"jan.jan","kind":"app","name":"Jan","brand":"jan","product":"jan","category":"chat_client","homepage":"https://github.com/janhq/jan"}
+{"id":"java_http_client","kind":"http","name":"Java HttpClient"}
+{"id":"kilo.kilo_code","kind":"app","name":"Kilo Code","brand":"kilo","product":"kilo_code","category":"coding_agent","homepage":"https://github.com/Kilo-Org/kilocode"}
+{"id":"kimi.kimi_cli","kind":"app","name":"Kimi CLI","brand":"kimi","product":"kimi_cli","vendor":"Moonshot AI","category":"coding_agent","homepage":"https://github.com/MoonshotAI/kimi-cli"}
+{"id":"kode.kode","kind":"app","name":"Kode","brand":"kode","product":"kode","category":"coding_agent","homepage":"https://github.com/shareAI-lab/Kode-CLI"}
+{"id":"lobehub.lobechat","kind":"app","name":"LobeChat","brand":"lobehub","product":"lobechat","vendor":"LobeHub","category":"chat_client","homepage":"https://github.com/lobehub/lobehub"}
+{"id":"openai_go","kind":"sdk","name":"OpenAI Go","vendor":"OpenAI","language":"go"}
+{"id":"openai_java","kind":"sdk","name":"OpenAI Java","vendor":"OpenAI","language":"java"}
+{"id":"openai_js","kind":"sdk","name":"OpenAI JS/TS","vendor":"OpenAI","language":"js","stainless_lang":"js"}
+{"id":"openai_python","kind":"sdk","name":"OpenAI Python","vendor":"OpenAI","language":"python","stainless_lang":"python"}
+{"id":"openclaw.openclaw","kind":"app","name":"OpenClaw","brand":"openclaw","product":"openclaw","category":"automation","homepage":"https://github.com/openclaw/openclaw"}
+{"id":"opencode.opencode","kind":"app","name":"OpenCode","brand":"opencode","product":"opencode","category":"coding_agent","homepage":"https://github.com/anomalyco/opencode"}
+{"id":"pi.pi","kind":"app","name":"pi","brand":"pi","product":"pi","category":"coding_agent","homepage":"https://github.com/earendil-works/pi"}
+{"id":"postman","kind":"http","name":"Postman"}
+{"id":"python_requests","kind":"http","name":"Requests"}
+{"id":"qwen.qwen_code","kind":"app","name":"Qwen Code","brand":"qwen","product":"qwen_code","vendor":"Qwen","category":"coding_agent","homepage":"https://github.com/QwenLM/qwen-code"}
+{"id":"reqwest","kind":"http","name":"reqwest"}
+{"id":"roo.roo_code","kind":"app","name":"Roo Code","brand":"roo","product":"roo_code","category":"coding_agent","homepage":"https://github.com/RooCodeInc/Roo-Code"}
+{"id":"zed.zed","kind":"app","name":"Zed","brand":"zed","product":"zed","vendor":"Zed Industries","category":"ide","homepage":"https://github.com/zed-industries/zed"}

@@ -1,0 +1,214 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      resume:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+jobs:
+  locks:
+    env:
+      RUSTUP_TOOLCHAIN: "1.85.0"
+    name: Verify committed dependency locks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.85.0
+      - name: Verify Cargo.lock
+        run: |
+          git ls-files --error-unmatch Cargo.lock
+          cargo fetch --locked
+
+  data:
+    name: Data, generated code and public-content checks
+    needs: locks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: xtask
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo xtask validate
+      - run: cargo xtask codegen --check
+      - run: cargo xtask sync-python --check
+      - run: cargo xtask scan-public
+      - name: Validate workflow syntax
+        uses: docker://rhysd/actionlint:1.7.7
+        with:
+          args: -color
+
+  rust:
+    env:
+      RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
+    name: Rust (${{ matrix.os }}, ${{ matrix.toolchain }})
+    needs: locks
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+        toolchain: [stable, 1.85.0]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.os }}-${{ matrix.toolchain }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Formatting
+        if: matrix.toolchain == 'stable'
+        run: cargo fmt --all --check
+      - if: matrix.toolchain == 'stable'
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - if: matrix.toolchain == 'stable'
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - run: cargo check --workspace --all-targets --locked
+      - run: cargo test --workspace --locked
+      - run: cargo test --workspace --all-features --locked
+      - name: Documentation
+        if: matrix.toolchain == 'stable'
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc -p agent-ident --no-deps --all-features --locked
+
+  python:
+    name: Python ${{ matrix.python }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: sdks/python
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14', 'pypy3.10']
+        include:
+          - os: macos-15
+            python: '3.13'
+          - os: windows-2025
+            python: '3.13'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e . pytest
+      - run: python -m pytest -q
+
+  python-lint:
+    name: Python lint and types
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: sdks/python
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install ruff mypy pytest
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy --strict src
+
+  differential:
+    name: Rust and Python give identical results
+    needs: [rust, python]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -e sdks/python
+      - run: cargo xtask diff --inputs 50000 --seed 20261219
+
+  package:
+    name: Verify installable packages
+    needs: locks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: false
+      - run: cargo xtask release-check --copy-licenses ${{ inputs.resume && '--resume' || '' }}
+      - run: cargo package -p agent-ident --locked --allow-dirty
+      - name: Run unit tests and doctests in the unpacked crate
+        run: |
+          manifest=$(python3 -c "import tomllib; p=tomllib.load(open('sdks/rust/Cargo.toml','rb'))['package']; print('target/package/'+p['name']+'-'+p['version']+'/Cargo.toml')")
+          cargo test --manifest-path "$manifest" --all-features
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Build and check Python distributions
+        working-directory: sdks/python
+        run: |
+          python -m pip install build twine
+          python -m build
+          twine check --strict dist/*
+
+  compliance:
+    name: Licenses, REUSE and dependency policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - run: cargo deny --all-features --locked check
+      - run: cargo deny --manifest-path sdks/rust/fuzz/Cargo.toml --locked check
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install reuse
+      - run: reuse lint

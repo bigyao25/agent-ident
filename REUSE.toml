@@ -1,0 +1,15 @@
+version = 1
+SPDX-PackageName = "agent-ident"
+SPDX-PackageDownloadLocation = "https://github.com/bigyao25/agent-ident"
+
+[[annotations]]
+path = ["data/**", "fixtures/**", "schema/**", "spec/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 bigyao25"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["sdks/**", "xtask/**", "Cargo.toml", "Cargo.lock", ".cargo/**", ".github/**", "*.md", "NOTICE", "REUSE.toml", ".gitignore", ".gitattributes", "rust-toolchain.toml", "deny.toml", "rustfmt.toml"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 bigyao25"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
