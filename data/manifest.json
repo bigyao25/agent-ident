@@ -1,6 +1,7 @@
 {
   "format_version": 1,
   "ruleset_version": "0.3.0",
+  "released_at": "2026-12-20",
   "operators": [
     "comment_eq",
     "comment_fields",

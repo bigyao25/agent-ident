@@ -7,6 +7,8 @@ API and Evidence.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-20
+
 ### Rules
 
 - Added Claude Code (app `claude.code`, category `coding_agent`) with three
