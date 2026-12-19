@@ -329,7 +329,11 @@ def _rewrite_data_bytes(data_dir: Path, file_name: str, content: bytes) -> None:
     manifest_path = data_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["files"][file_name] = "sha256:" + hashlib.sha256(content).hexdigest()
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
 
 
 def _rewrite_data_file(data_dir: Path, file_name: str, content: str) -> None:
@@ -341,7 +345,7 @@ def test_data_validation_errors(tmp_path: Path) -> None:
     assert build_engine(data_dir=data_dir).identify(Signals.from_headers([])).status == "unknown"
 
     bad_manifest = _copy_package_data(tmp_path / "bad-json")
-    (bad_manifest / "manifest.json").write_text('{"broken":', encoding="utf-8")
+    (bad_manifest / "manifest.json").write_text('{"broken":', encoding="utf-8", newline="\n")
     with pytest.raises(DataError):
         build_engine(data_dir=bad_manifest)
 
@@ -357,13 +361,17 @@ def test_data_validation_errors(tmp_path: Path) -> None:
     first_rule = json.loads(lines[0])
     first_rule["match"].append({"op": "ua_product", "names": ["fixture-dup"]})
     lines[0] = json.dumps(first_rule, separators=(",", ":"))
-    rules_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    rules_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     manifest_path = bad_rule / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["files"]["rules.jsonl"] = (
         "sha256:" + hashlib.sha256(rules_path.read_bytes()).hexdigest()
     )
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     with pytest.raises(DataError):
         build_engine(data_dir=bad_rule)
 
@@ -373,14 +381,14 @@ def test_data_validation_errors(tmp_path: Path) -> None:
     reference_rule = json.loads(reference_lines[0])
     reference_rule["source_ids"] = ["missing-source"]
     reference_lines[0] = json.dumps(reference_rule, separators=(",", ":"))
-    reference_rules.write_text("\n".join(reference_lines) + "\n", encoding="utf-8")
+    reference_rules.write_text("\n".join(reference_lines) + "\n", encoding="utf-8", newline="\n")
     reference_manifest_path = bad_reference / "manifest.json"
     reference_manifest = json.loads(reference_manifest_path.read_text(encoding="utf-8"))
     reference_manifest["files"]["rules.jsonl"] = (
         "sha256:" + hashlib.sha256(reference_rules.read_bytes()).hexdigest()
     )
     reference_manifest_path.write_text(
-        json.dumps(reference_manifest, indent=2) + "\n", encoding="utf-8"
+        json.dumps(reference_manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     with pytest.raises(DataError):
         build_engine(data_dir=bad_reference)
@@ -623,12 +631,14 @@ def test_environment_alias_collision_is_rejected(
 
 def test_corrupt_json_snapshots_raise_data_error(tmp_path: Path) -> None:
     huge_int = _copy_package_data(tmp_path / "huge-int")
-    (huge_int / "manifest.json").write_text("1" * 5000, encoding="utf-8")
+    (huge_int / "manifest.json").write_text("1" * 5000, encoding="utf-8", newline="\n")
     with pytest.raises(DataError, match=r"manifest\.json"):
         build_engine(data_dir=huge_int)
 
     deep_nesting = _copy_package_data(tmp_path / "deep-nesting")
-    (deep_nesting / "manifest.json").write_text("[" * 1500 + "]" * 1500, encoding="utf-8")
+    (deep_nesting / "manifest.json").write_text(
+        "[" * 1500 + "]" * 1500, encoding="utf-8", newline="\n"
+    )
     with pytest.raises(DataError, match=r"manifest\.json"):
         build_engine(data_dir=deep_nesting)
 
@@ -736,7 +746,11 @@ def test_manifest_operators_must_match_rules(tmp_path: Path) -> None:
     manifest_path = missing_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["operators"] = [op for op in manifest["operators"] if op != "ua_product"]
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     with pytest.raises(DataError, match=r"manifest\.json\.operators differs"):
         build_engine(data_dir=missing_dir)
 
