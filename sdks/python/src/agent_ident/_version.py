@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-RULESET_VERSION: str = "0.3.0"
+RULESET_VERSION: str = "0.4.0"
 """Version of the embedded ruleset. Always equal to the package version."""
 
 FORMAT_VERSION: int = 1
