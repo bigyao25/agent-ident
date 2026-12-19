@@ -7,6 +7,30 @@ API and Evidence.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-20
+
+The repository moved from `bigyao25/agent-ident` to
+[hy-ty/agent-ident](https://github.com/hy-ty/agent-ident). Both packages,
+the JSON Schema identifiers and the documentation now use the new URLs.
+
+### Rules
+
+- All 49 rules are unchanged.
+
+### Behavior changes
+
+- Matching and resolution are unchanged. All 222 fixtures and their expected
+  results are identical to 0.1.0.
+
+### API
+
+- The Rust and Python APIs are unchanged. Both SDKs report ruleset version
+  `0.2.0`.
+
+### Evidence
+
+- The same 50 verified sources support this release.
+
 ## [0.1.0] - 2026-12-19
 
 ### Rules
