@@ -34,6 +34,19 @@ API and Evidence.
   including `claude-desktop` and `local-agent`, report no surface.
 - All 222 existing fixtures keep their results. 28 fixtures were added: four
   captured positives and 24 synthetic boundary, conflict and near-miss cases.
+  - Captured positives: `claude-cli-surface-cli`, `claude-cli-surface-sdk-cli`,
+    `claude-cli-agent-sdk-py`, `claude-cli-surface-desktop-3p`.
+  - Synthetic: `claude-cli-no-comment`, `claude-cli-unregistered-entry`,
+    `claude-cli-plain-desktop-no-surface`, `claude-cli-entry-wrong-position`,
+    `claude-cli-not-external`, `claude-cli-missing-external`,
+    `claude-cli-entry-case-sensitive`, `claude-cli-desktop-3p-without-sdk`,
+    `claude-cli-agent-sdk-field-two`, `claude-cli-agent-sdk-empty`,
+    `claude-cli-agent-sdk-version-conflict`, `claude-cli-unknown-version`,
+    `claude-cli-repeated-token`, `claude-cli-adjacent-comments`,
+    `claude-cli-version-conflict`, `claude-cli-surface-conflict`,
+    `claude-codex-two-brands-with-sdk`, `claude-electron-startup`,
+    `near-claude-prefix`, `near-claude-suffix`, `near-claude-case`,
+    `near-claude-in-comment`, `near-claude-code-token`, `near-claude-router`.
 
 ### API
 
