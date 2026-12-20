@@ -35,7 +35,7 @@ SDK in `../sdks/` runs all of them, and they are released under CC0-1.0.
 
 ## Evidence and near-miss requirements
 
-The full table is in `../spec/versioning.md` §1.7. In short:
+The requirements are in `../spec/versioning.md` §1.7. In short:
 
 * **Positive example.** Every built-in rule lists in `example_ids` at least
   one case that produces it as a candidate. A release additionally requires

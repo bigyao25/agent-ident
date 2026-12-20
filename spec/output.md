@@ -67,11 +67,6 @@ Consumers that store results can rely on these upper bounds:
 | `conflicts` | 4 entries |
 | whole result serialised as compact JSON (no whitespace) | 1536 bytes |
 
-The last bound follows from the others and the fixed key set (the largest
-possible result with every id at 64 bytes and every version at 32 bytes is
-1435 bytes). The test suite asserts it over the fixtures and the
-differential corpus.
-
 ## 5. Candidates
 
 Implementations also expose the candidate list (matching.md §5) so that
@@ -86,9 +81,9 @@ consumers can apply their own resolution policy. Each candidate serialises to
 | `medium` | Identifiable, but the evidence may be shared by several entry points, reused by related tools, or lacks a same-family control. |
 
 Every built-in rule, whatever its confidence, also needs a synthetic
-near-miss negative as defined in versioning.md §1.7. For `high` rules a
-reviewer additionally confirms that at least one such negative comes from the
-same product family; that judgement is not automated.
+near-miss negative as defined in versioning.md §1.7. For `high` rules at
+least one such negative must come from the same product family; this is
+checked in review.
 
 There is no `low`. Weak hints are not published as rules. Confidence describes
 only the evidence for that dimension and is not inherited from `app`.

@@ -6,7 +6,6 @@ on:
         description: Version to release (must equal both package versions and data/manifest.json)
         required: true
         type: string
-        default: '0.1.0'
       dry_run:
         description: Validate only; do not publish or create a tag
         type: boolean

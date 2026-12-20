@@ -3,8 +3,8 @@
 Identify AI coding agents, desktop clients, SDKs and HTTP libraries from HTTP
 request headers. Pure Python, no dependencies, CPython 3.10+ and PyPy.
 
-> Status: under development for 0.1.0. The public API is described in
-> `spec/sdk.md` of the repository.
+The [SDK specification](https://github.com/hy-ty/agent-ident/blob/main/spec/sdk.md)
+describes the public API.
 
 Results are for observability only. Headers can be forged; never use the
 result for authentication, authorization, billing or rate limiting.

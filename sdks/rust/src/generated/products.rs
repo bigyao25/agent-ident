@@ -14,6 +14,8 @@ pub(crate) static PRODUCTS: &[Product] = &[
     Product { id: "charm.crush", category: Some("coding_agent"), language: None, stainless_lang: None },
     Product { id: "chatbox.chatbox", category: Some("chat_client"), language: None, stainless_lang: None },
     Product { id: "cherry_studio.cherry_studio", category: Some("chat_client"), language: None, stainless_lang: None },
+    Product { id: "claude.code", category: Some("coding_agent"), language: None, stainless_lang: None },
+    Product { id: "claude_agent_sdk", category: None, language: None, stainless_lang: None },
     Product { id: "cline.cline", category: Some("coding_agent"), language: None, stainless_lang: None },
     Product { id: "codex.codex", category: Some("coding_agent"), language: None, stainless_lang: None },
     Product { id: "continue.continue", category: Some("coding_agent"), language: None, stainless_lang: None },
