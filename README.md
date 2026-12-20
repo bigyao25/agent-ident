@@ -152,6 +152,7 @@ see [`sdks/README.md`](sdks/README.md).
 * [`sdks/rust/README.md`](sdks/rust/README.md) and [`sdks/python/README.md`](sdks/python/README.md) — SDK guides
 * [`CHANGELOG.md`](CHANGELOG.md) — release history and unreleased changes
 * [`CONTRIBUTING.md`](CONTRIBUTING.md) — evidence and contribution rules
+* [`AGENTS.md`](AGENTS.md) — guidance for AI coding agents and contributors
 * [`SECURITY.md`](SECURITY.md) — vulnerability and sensitive-data reporting
 
 ## Repository layout

@@ -94,16 +94,11 @@ pub struct Identification {
 * `http::HeaderMap` users pass `map.iter().map(|(n, v)| (n.as_str(), v.as_bytes()))`;
   `HeaderMap::iter` yields every value of a repeated header, so duplicates are
   counted correctly.
-* The ruleset is compiled into static tables generated from `data/` by
-  `cargo xtask codegen`; generated files are committed and marked
-  `@generated`.
-* No `unsafe` code.
 
 ### 2.1 Unstable `custom-rules` API
 
-Enabled by the `custom-rules` feature. It exists so that tests can inject
-`fixtures/test_rules.jsonl` and so that downstream users can add private rules
-on top of the built-in ruleset. It is **unstable**: it may change in any
+Enabled by the `custom-rules` feature. It lets downstream users add private
+rules on top of the built-in ruleset. It is **unstable**: it may change in any
 0.x release, including patch releases, and is excluded from the semver
 guarantees of the rest of the crate.
 
@@ -131,24 +126,16 @@ impl Engine {
 engine for the embedded ruleset.
 
 * `from_rules` replaces the rule table; `with_rules` adds rules to an existing
-  engine. Both MUST validate every rule against the structural constraints in
-  matching.md §4.2 and the identifier rules in output.md §3 (including: rule
-  ids unique and never `resolve.app.common_brand`; app product ids of the form
-  `<brand>.<product>`; surface rules carry a surface id and no extractor;
-  extractors compatible with the conditions) and return an error that names
-  the offending rule instead of silently degrading at resolution time.
-  Category, surface, language, generic-name and header-only-app checks use
-  the embedded `vocab.json`.
+  engine. Both MUST validate every rule against matching.md §4.2, the
+  identifier rules in output.md §3 and the embedded `vocab.json`, and return
+  a `RuleError` naming the offending rule instead of degrading at resolution
+  time.
 * Validation stops at the first invalid rule. `RuleError.rule` is that rule's
   id and `RuleError.reason` is a short fixed English description; the reason
   text is not part of the stable contract.
 * Custom rules cannot replace a built-in rule id with a different
   definition. All rules that name the same product id must carry identical
   product metadata.
-* The license files packaged with the crate (`LICENSE-MIT`, `LICENSE-APACHE`,
-  `LICENSE-CC0`) are copied from the repository root by
-  `cargo xtask release-check --copy-licenses` and are not committed under
-  `sdks/`.
 
 ## 3. Python (`agent-ident` distribution, `agent_ident` module)
 
@@ -193,24 +180,10 @@ class DataError(Exception): ...   # raised on first data access if packaged data
   raised for caller input.
 * App, Surface, Sdk, Http and Environment are frozen dataclasses with the same
   fields as output.md; `confidence` is the string `"high"` or `"medium"`.
-* The ruleset is read once, lazily, on the first call to `identify`,
-  `candidates` or `resolve`, from the JSONL files shipped inside the package,
-  and validated strictly (including matching.md §4.2). A file that fails
-  validation raises `DataError` from that first call. Importing the package
-  never reads the data.
+* Data is loaded once, lazily, on the first call to `identify`, `candidates`
+  or `resolve`, and validated strictly (including matching.md §4.2). Invalid
+  or corrupt packaged data raises `DataError` from that first call. Importing
+  the package never reads the data.
 * `Candidate.version` may be a raw version when a caller constructs a
   `Candidate` directly; `resolve` applies matching.md §6 before comparing
   versions (§1).
-
-## 4. Test entry points
-
-Each SDK provides a way to run a JSONL stream of `{"headers": …}` objects and
-print one compact JSON result per line, used by the cross-implementation
-differential test:
-
-* Rust: `cargo run -p agent-ident --example identify < input.jsonl`
-* Python: `python -m agent_ident._cli < input.jsonl` (private module, not
-  part of the public API)
-
-Both accept the same `headers` encoding as `fixtures/cases.jsonl` (including
-`{"hex": …}` values) and print `{"expected": …, "candidates": […]}`.

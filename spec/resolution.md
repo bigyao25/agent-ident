@@ -117,7 +117,3 @@ vendor.
 | `codex.codex.ua`, `codex.codex.codex_tui` (`cli`), a `desktop` surface candidate for codex/codex | app codex/codex; no surface; conflicts `[surface]` |
 | `codex.codex.desktop` (medium) and another `desktop` candidate for codex/codex with `high` confidence | surface `desktop`, high, rule of the high candidate |
 | `qwen.qwen_code.ua`, `codex.codex.ua`, `codex.codex.codex_exec`, `openai.js.ua` | no app, no surface (passive), sdk `openai_js`; conflicts `[app]` |
-
-Rows that need a second `desktop` rule for the same app use the test-only
-rules in `fixtures/test_rules.jsonl`; see the vectors
-`codex-surface-conflict` and `codex-surface-same-value-merge`.

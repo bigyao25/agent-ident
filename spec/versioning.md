@@ -97,57 +97,40 @@ source (`CC0-1.0` for maintainer captures).
 
 ### 1.6 Fixtures
 
-`fixtures/cases.jsonl` holds test vectors; see `fixtures/README.md`.
-
-* A **non-synthetic** case reproduces header values exactly as documented by
-  its `source`, which must be a non-lead source. Only non-synthetic cases
-  whose source is `verified` count as evidence.
-* A **synthetic** case is constructed to test behaviour: boundaries,
-  conflicts, near misses, or a placeholder in a documented format whose
-  concrete values are illustrative. Synthetic cases never count as evidence,
-  and they carry no `source`.
+`fixtures/cases.jsonl` holds test vectors; see `fixtures/README.md` for the
+case fields. A **non-synthetic** case reproduces header values documented by
+a non-lead `source`; only non-synthetic cases with a `verified` source count
+as evidence. A **synthetic** case is constructed to test boundaries,
+conflicts, near misses or illustrative placeholder values, carries no
+`source` and never counts as evidence.
 
 `fixtures/test_rules.jsonl` and `fixtures/test_products.jsonl` hold rules and
-products that tests inject on top of the built-in ruleset to exercise
-resolution paths that no published rule reaches. Test-only rules are not
-evidence of client behaviour: they cite the reserved source id
-`test-only-fixture` (which has no entry in `data/sources.jsonl`), omit
-`verified_at`, and may list synthetic cases in `example_ids`. They are
-exempt from the evidence and near-miss requirements in §1.7.
+products injected by tests to exercise resolution paths that no published
+rule reaches. Test-only rules are not evidence of client behaviour: they cite
+the reserved source id `test-only-fixture`, omit `verified_at`, may list
+synthetic examples and are exempt from §1.7.
 
-### 1.7 Evidence requirements and who enforces them
+### 1.7 Evidence requirements
 
-| Requirement | `cargo xtask validate` (every commit) | `cargo xtask release-check` (release) |
-|---|---|---|
-| Schemas, strict JSON, sorting, references, matching.md §4.2 constraints | enforced | enforced (runs validate) |
-| Every rule has a non-lead source | enforced | enforced |
-| `verified_at` present exactly when a non-lead source is verified | enforced | enforced |
-| Every rule has a positive example: a case listed in `example_ids` that produces the rule as a candidate. During development this may be a synthetic placeholder when all of the rule's non-lead sources are pending | enforced | — |
-| Every rule has at least one **non-synthetic** positive example whose source is **verified** | — | enforced |
-| Every rule has a **verified**, non-lead source | — | enforced |
-| Every built-in rule has a synthetic near-miss negative (below) | enforced | enforced |
+`cargo xtask validate` enforces schemas, references, matching.md §4.2, a
+non-lead source for every rule, `verified_at` matching source status, a
+positive example for every rule and a synthetic near-miss negative for every
+built-in rule.
 
-So a rule backed only by a pending capture can live in the repository with
-synthetic placeholder examples and no `verified_at`, but it blocks any
-release until the capture is recorded (source becomes `verified`, the
-placeholder cases are replaced by the captured values and lose `synthetic`,
-and `verified_at` is set) or the rule is removed.
+`cargo xtask release-check` additionally requires every built-in rule to have
+a verified, non-lead source and at least one non-synthetic positive example
+with a verified source. A rule backed only by pending evidence can live in
+the repository with synthetic placeholder examples and no `verified_at`, but
+it blocks a release until the evidence is verified or the rule is removed.
 
-**Near-miss negative.** Every built-in rule needs at least one case that:
-
-1. is `synthetic: true`;
-2. does **not** list the rule among its `candidates` (candidates are checked
-   before resolution, so a conflict cannot hide a match);
-3. contains, in the header that the rule's anchor reads, at least one of the
-   rule's anchor literals as a case-sensitive substring of the raw value —
-   a `ua_product` name or the `ua_lead` phrase in `user-agent`, or a
-   `header_eq` value in that header. Values given as `{"hex": …}` are
-   compared on their bytes.
-
-A comment field such as `cli`, or a literal that appears only in an
-unrelated header, does not count. Whether a negative belongs to the same
-product family, which `high` confidence requires (output.md §6), is checked
-in review; the automated check covers only the three conditions above.
+**Near-miss negative.** A synthetic case that does not list the rule among
+its `candidates` and whose source header contains one of the rule's anchor
+literals as a case-sensitive substring of the raw value: a `ua_product` name
+or the `ua_lead` phrase in `user-agent`, or a `header_eq` value in that
+header. `{"hex": …}` values compare on their bytes. A comment field or a
+literal in an unrelated header does not count. For `high` confidence the
+negative must also come from the same product family (output.md §6), which is
+checked in review.
 
 ## 2. Version numbers
 
