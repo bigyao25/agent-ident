@@ -71,10 +71,6 @@ The trimmed value is the signal. Implementations MUST validate bytes, not a
 decoded string: a library that has already rejected or replaced a byte cannot
 reproduce step 3 and MUST NOT be used as the source of values.
 
-Note: frameworks that merge repeated headers into one value before the
-application sees them make step 1 impossible to reproduce. That is a
-limitation of the caller and is out of scope.
-
 ## 3. User-Agent grammar
 
 ### 3.1 Tokenising
@@ -208,9 +204,7 @@ if any rule violates them.
    `runtime`), aliases MUST be unique under ASCII case-insensitive comparison
    across all entries of that category. A loader MUST reject the ruleset if
    two aliases in the same category compare equal after ASCII lowercasing.
-9. `comment_item.from` is at most 64. (A UA comment of at most 512 bytes
-   cannot hold more fields than that in any useful rule; the bound keeps
-   generated tables small.)
+9. `comment_item.from` is at most 64.
 
 There is no regular-expression, prefix, substring or case-insensitive
 operator. Unknown operators, unknown fields and a higher `format_version` than

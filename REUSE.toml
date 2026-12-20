@@ -1,6 +1,6 @@
 version = 1
 SPDX-PackageName = "agent-ident"
-SPDX-PackageDownloadLocation = "https://github.com/bigyao25/agent-ident"
+SPDX-PackageDownloadLocation = "https://github.com/hy-ty/agent-ident"
 
 [[annotations]]
 path = ["data/**", "fixtures/**", "schema/**", "spec/**"]

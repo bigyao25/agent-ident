@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
       - run: python -m pip install -e sdks/python
@@ -42,4 +42,6 @@ jobs:
           tool: cargo-fuzz
       - name: Fuzz for 10 minutes
         working-directory: sdks/rust/fuzz
-        run: cargo +nightly fuzz run identify -- -max_total_time=600
+        # cargo-fuzz caches the platform of its own binary (musl on the
+        # runner); ASan requires the glibc GNU target instead.
+        run: cargo +nightly fuzz run identify --target x86_64-unknown-linux-gnu -- -max_total_time=600

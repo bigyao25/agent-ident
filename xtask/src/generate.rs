@@ -235,7 +235,7 @@ pub fn release(d: &Data, args: &[String]) -> Result {
         ("sdks/rust/Cargo.toml", "package"),
         ("sdks/python/pyproject.toml", "project"),
     ] {
-        let doc = fs::read_to_string(file)?.parse::<toml::Value>()?;
+        let doc = fs::read_to_string(file)?.parse::<toml::Table>()?;
         if doc
             .get(key)
             .and_then(|t| t.get("version"))

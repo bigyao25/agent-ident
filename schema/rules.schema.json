@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/bigyao25/agent-ident/schema/rules.schema.json",
+  "$id": "https://github.com/hy-ty/agent-ident/schema/rules.schema.json",
   "title": "agent-ident rule (one JSONL line)",
   "type": "object",
   "additionalProperties": false,
