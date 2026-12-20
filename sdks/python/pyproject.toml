@@ -15,6 +15,11 @@ keywords = ["user-agent", "llm", "observability", "gateway"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
   "Typing :: Typed",
@@ -23,6 +28,9 @@ dependencies = []
 
 [project.urls]
 Repository = "https://github.com/hy-ty/agent-ident"
+Documentation = "https://github.com/hy-ty/agent-ident/tree/main/spec"
+Changelog = "https://github.com/hy-ty/agent-ident/blob/main/CHANGELOG.md"
+Issues = "https://github.com/hy-ty/agent-ident/issues"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]

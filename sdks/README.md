@@ -2,8 +2,8 @@
 
 | SDK | Path | Package | Status |
 |---|---|---|---|
-| Rust | [`rust/`](rust/) | `agent-ident` on crates.io | in development |
-| Python | [`python/`](python/) | `agent-ident` on PyPI | in development |
+| Rust | [`rust/`](rust/) | `agent-ident` on crates.io | Published; `main` is the next development version |
+| Python | [`python/`](python/) | `agent-ident` on PyPI | Published; `main` is the next development version |
 
 ## Parity policy
 

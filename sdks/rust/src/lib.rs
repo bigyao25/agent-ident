@@ -8,6 +8,13 @@
 //!
 //! Pass raw header pairs to preserve duplicates.
 //!
+//! # Cargo.toml
+//!
+//! ```toml
+//! [dependencies]
+//! agent-ident = "~0.4"
+//! ```
+//!
 //! ```
 //! use agent_ident::{identify, Status};
 //! let result = identify([("User-Agent", "curl/8.7.1+build")]);
@@ -15,8 +22,20 @@
 //! assert_eq!(result.http.and_then(|h| h.version).as_deref(), Some("8.7.1"));
 //! ```
 //!
-//! The optional `serde` feature enables serialization. The unstable
-//! `custom-rules` feature validates static rules when constructing the engine.
+//! The optional `serde` feature implements `Serialize` for result types,
+//! producing the JSON described in `spec/output.md`. With `serde` and
+//! `serde_json` enabled:
+//!
+//! ```
+//! use agent_ident::identify;
+//! let result = identify([("User-Agent", "curl/8.7.1")]);
+//! let json = serde_json::to_string(&result).unwrap();
+//! assert!(json.contains("\"id\":\"curl\""));
+//! ```
+//!
+//! The unstable `custom-rules` feature provides `Engine::rules`,
+//! `Engine::from_rules` and `Engine::with_rules`, with `Rule`, `RuleError` and
+//! the condition types. It validates static rules when constructing the engine.
 
 #[cfg(feature = "custom-rules")]
 mod custom;
