@@ -7,6 +7,14 @@ API and Evidence.
 
 ## [Unreleased]
 
+### Rules
+
+### Behavior changes
+
+### API
+
+### Evidence
+
 ## [0.3.1] - 2026-12-21
 
 This patch release contains documentation, specification, packaging and

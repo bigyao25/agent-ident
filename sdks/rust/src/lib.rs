@@ -12,7 +12,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! agent-ident = "~0.3"
+//! agent-ident = "~0.4"
 //! ```
 //!
 //! ```
