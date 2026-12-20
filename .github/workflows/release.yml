@@ -134,7 +134,7 @@ jobs:
         with:
           toolchain: stable
       - run: cargo xtask release-check --copy-licenses ${{ inputs.publish_crate != inputs.publish_pypi && '--resume' || '' }}
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.13'
       - working-directory: sdks/python
@@ -142,7 +142,7 @@ jobs:
           python -m pip install build twine
           python -m build
           twine check --strict dist/*
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: python-dist
           path: sdks/python/dist/
