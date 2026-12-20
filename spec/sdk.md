@@ -37,7 +37,7 @@ JSON in output.md. Optional feature `custom-rules` (unstable) allows adding
 rules on top of the built-in ruleset.
 
 ```rust
-pub const RULESET_VERSION: &str;   // e.g. "0.3.1"
+pub const RULESET_VERSION: &str;   // e.g. "0.4.0"
 pub const FORMAT_VERSION: u32;     // 1
 
 /// Convenience: extract, match and resolve in one call.
@@ -143,7 +143,7 @@ Supports CPython 3.10+ and PyPy 3.10+. No runtime dependencies. Typed
 (`py.typed`); passes `mypy --strict`.
 
 ```python
-RULESET_VERSION: str          # e.g. "0.3.1"
+RULESET_VERSION: str          # e.g. "0.4.0"
 FORMAT_VERSION: int           # 1
 
 HeadersInput = Iterable[tuple[str | bytes, str | bytes]] | Mapping[str | bytes, str | bytes]
