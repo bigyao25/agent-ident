@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agent-ident"
-version = "0.4.0"
+version = "0.3.1"
 description = "Identify AI coding agents, desktop clients, SDKs and HTTP libraries from request headers, for observability."
 readme = "README.md"
 requires-python = ">=3.10"

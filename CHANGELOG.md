@@ -7,6 +7,34 @@ API and Evidence.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-21
+
+This patch release contains documentation, specification, packaging and
+tooling changes only: refreshed public documentation (README, Rust SDK README
+and docs.rs `all-features` builds), trimmed `spec/` files and added
+`AGENTS.md`, updated Python package metadata, fixed the Nightly fuzz target,
+cleaned up release workflow defaults, and updated `xtask`'s `base64`
+dependency to 0.23.1. Rules, fixtures, output and APIs are unchanged.
+
+### Rules
+
+- All 54 rules are unchanged.
+
+### Behavior changes
+
+- Matching and resolution are unchanged. All 250 fixtures and their expected
+  results are identical to 0.3.0; no fixture was added, removed or changed.
+
+### API
+
+- The Rust and Python APIs are unchanged. Both SDKs report ruleset version
+  `0.3.1`.
+- The Rust `custom-rules` feature remains unstable (`spec/sdk.md` §2.1).
+
+### Evidence
+
+- The same 51 verified sources support this release.
+
 ## [0.3.0] - 2026-12-20
 
 ### Rules
