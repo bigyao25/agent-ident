@@ -16,9 +16,9 @@
 {"id":"continue.continue","kind":"app","name":"Continue","brand":"continue","product":"continue","category":"coding_agent","homepage":"https://github.com/continuedev/continue"}
 {"id":"copilot.chat","kind":"app","name":"GitHub Copilot Chat","brand":"copilot","product":"chat","vendor":"GitHub","category":"coding_agent"}
 {"id":"curl","kind":"http","name":"curl"}
-{"id":"deepseek.dsh","kind":"app","brand":"deepseek","product":"dsh","name":"DeepSeek Harness","vendor":"DeepSeek","category":"coding_agent","homepage":"https://github.com/deepseek-ai/deepseek-harness"}
+{"id":"deepseek.dsh","kind":"app","name":"DeepSeek Harness","brand":"deepseek","product":"dsh","vendor":"DeepSeek","category":"coding_agent","homepage":"https://github.com/deepseek-ai/deepseek-harness"}
 {"id":"go_http_client","kind":"http","name":"Go net/http"}
-{"id":"google.gemini_cli","kind":"app","brand":"google","product":"gemini_cli","name":"Gemini CLI","vendor":"Google","category":"coding_agent","homepage":"https://github.com/google-gemini/gemini-cli"}
+{"id":"google.gemini_cli","kind":"app","name":"Gemini CLI","brand":"google","product":"gemini_cli","vendor":"Google","category":"coding_agent","homepage":"https://github.com/google-gemini/gemini-cli"}
 {"id":"google_genai","kind":"sdk","name":"Google Gen AI SDK","vendor":"Google"}
 {"id":"hermes.hermes_agent","kind":"app","name":"Hermes Agent","brand":"hermes","product":"hermes_agent","vendor":"Nous Research","category":"automation","homepage":"https://github.com/NousResearch/hermes-agent"}
 {"id":"httpx","kind":"http","name":"HTTPX"}
@@ -26,10 +26,10 @@
 {"id":"java_http_client","kind":"http","name":"Java HttpClient"}
 {"id":"kilo.kilo_code","kind":"app","name":"Kilo Code","brand":"kilo","product":"kilo_code","category":"coding_agent","homepage":"https://github.com/Kilo-Org/kilocode"}
 {"id":"kimi.kimi_cli","kind":"app","name":"Kimi CLI","brand":"kimi","product":"kimi_cli","vendor":"Moonshot AI","category":"coding_agent","homepage":"https://github.com/MoonshotAI/kimi-cli"}
-{"id":"kimi.kimi_code","kind":"app","brand":"kimi","product":"kimi_code","name":"Kimi Code","vendor":"Moonshot AI","category":"coding_agent","homepage":"https://github.com/MoonshotAI/kimi-code"}
+{"id":"kimi.kimi_code","kind":"app","name":"Kimi Code","brand":"kimi","product":"kimi_code","vendor":"Moonshot AI","category":"coding_agent","homepage":"https://github.com/MoonshotAI/kimi-code"}
 {"id":"kode.kode","kind":"app","name":"Kode","brand":"kode","product":"kode","category":"coding_agent","homepage":"https://github.com/shareAI-lab/Kode-CLI"}
 {"id":"lobehub.lobechat","kind":"app","name":"LobeChat","brand":"lobehub","product":"lobechat","vendor":"LobeHub","category":"chat_client","homepage":"https://github.com/lobehub/lobehub"}
-{"id":"omp.omp","kind":"app","brand":"omp","product":"omp","name":"oh-my-pi","category":"coding_agent","homepage":"https://github.com/can1357/oh-my-pi"}
+{"id":"omp.omp","kind":"app","name":"oh-my-pi","brand":"omp","product":"omp","category":"coding_agent","homepage":"https://github.com/can1357/oh-my-pi"}
 {"id":"openai_go","kind":"sdk","name":"OpenAI Go","vendor":"OpenAI","language":"go"}
 {"id":"openai_java","kind":"sdk","name":"OpenAI Java","vendor":"OpenAI","language":"java"}
 {"id":"openai_js","kind":"sdk","name":"OpenAI JS/TS","vendor":"OpenAI","language":"js","stainless_lang":"js"}
@@ -42,5 +42,5 @@
 {"id":"qwen.qwen_code","kind":"app","name":"Qwen Code","brand":"qwen","product":"qwen_code","vendor":"Qwen","category":"coding_agent","homepage":"https://github.com/QwenLM/qwen-code"}
 {"id":"reqwest","kind":"http","name":"reqwest"}
 {"id":"roo.roo_code","kind":"app","name":"Roo Code","brand":"roo","product":"roo_code","category":"coding_agent","homepage":"https://github.com/RooCodeInc/Roo-Code"}
-{"id":"xai.grok_build","kind":"app","brand":"xai","product":"grok_build","name":"Grok Build","vendor":"xAI","category":"coding_agent","homepage":"https://github.com/xai-org/grok-build"}
+{"id":"xai.grok_build","kind":"app","name":"Grok Build","brand":"xai","product":"grok_build","vendor":"xAI","category":"coding_agent","homepage":"https://github.com/xai-org/grok-build"}
 {"id":"zed.zed","kind":"app","name":"Zed","brand":"zed","product":"zed","vendor":"Zed Industries","category":"ide","homepage":"https://github.com/zed-industries/zed"}

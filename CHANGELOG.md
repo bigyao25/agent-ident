@@ -12,7 +12,7 @@ API and Evidence.
 - Added DeepSeek Harness (app `deepseek.dsh`, category `coding_agent`),
   Gemini CLI (`google.gemini_cli`), Kimi Code (`kimi.kimi_code`), oh-my-pi
   (`omp.omp`) and Grok Build (`xai.grok_build`): five rules, all anchored on
-  the `user-agent` header, which is the only signal each client documents for
+  the `user-agent` header, the only allow-listed header these clients send on
   model requests. The ruleset now has 59 rules over 26 apps, 10 SDKs and 10
   HTTP libraries.
   - `deepseek.dsh.ua` (medium): product `deepseek-harness`, version from the
@@ -34,21 +34,21 @@ API and Evidence.
     User-Agent. `x-grok-client-identifier` is outside the allow-list and is
     not used.
 - The new rules use only the existing `ua_product` operator, so
-  `data/manifest.json` and the allow-list are unchanged.
+  `manifest.operators` and the allow-list are unchanged.
 
 ### Behavior changes
 
 - Requests whose User-Agent contains one of the five product tokens above
   were `unknown` and are now `matched` with the corresponding app. All 250
-  existing fixtures keep their results. 31 fixtures were added: nine
-  non-synthetic positives documented by the pinned sources and 22 synthetic
+  existing fixtures keep their results. 31 fixtures were added: ten
+  non-synthetic positives documented by the pinned sources and 21 synthetic
   boundary, variant and near-miss cases.
   - Added positives (non-synthetic): `dsh-ua`, `dsh-profile-desktop`,
-    `omp-ua`, `gemini-cli-tui`, `gemini-cli-acp-cursor`,
-    `gemini-cli-a2a-server`, `kimi-code-ua`, `grok-build-ua`,
-    `grok-build-voice-ua`.
-  - Added synthetic variants: `dsh-profile-escaped`, `omp-identity-comment`,
-    `omp-pi-distinct`, `gemini-cli-short-version`, `kimi-code-web-suffix`,
+    `dsh-profile-escaped`, `omp-ua`, `gemini-cli-tui`,
+    `gemini-cli-acp-cursor`, `gemini-cli-a2a-server`, `kimi-code-ua`,
+    `grok-build-ua`, `grok-build-voice-ua`.
+  - Added synthetic variants: `omp-identity-comment`, `omp-pi-distinct`,
+    `gemini-cli-short-version`, `kimi-code-web-suffix`,
     `grok-build-origin-prefixed`.
   - Added synthetic negatives: `near-dsh-snapshot-token`,
     `near-dsh-bare-name`, `near-dsh-extra-suffix-segment`,
@@ -68,15 +68,16 @@ API and Evidence.
 
 ### Evidence
 
-- Added 12 verified `source_code` sources pinned to public commits and
+- Added 13 verified `source_code` sources pinned to public commits and
   checked by code review on 2026-12-21:
-  - DeepSeek Harness: `dsh-attribution-src`, `dsh-profile-src`.
+  - DeepSeek Harness: `dsh-attribution-src`, `dsh-profile-src`,
+    `dsh-streaming-doc`.
   - Gemini CLI: `gemini-content-generator-src`, `gemini-cli-config-src`,
     `gemini-detect-ide-src`, `gemini-a2a-config-src`.
   - Kimi Code: `kimi-code-app-src`, `kimi-code-identity-src`.
   - oh-my-pi: `omp-dirs-src`, `omp-inference-headers-src`.
   - Grok Build: `grok-build-client-src`, `grok-build-pager-src`.
-- 63 sources, all verified.
+- 64 sources, all verified.
 
 ## [0.3.1] - 2026-12-21
 
