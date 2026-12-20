@@ -5,7 +5,7 @@
 Please report vulnerabilities, and any sensitive data accidentally published
 in this repository (issues, pull requests, attachments or CI logs), through
 GitHub's private vulnerability reporting:
-<https://github.com/bigyao25/agent-ident/security/advisories/new>.
+<https://github.com/hy-ty/agent-ident/security/advisories/new>.
 
 Do not open a public issue for these reports. Maintainers will first limit
 exposure (hide or delete the content), then follow up privately.

@@ -1,6 +1,6 @@
 [package]
 name = "agent-ident"
-version = "0.1.0"
+version = "0.4.0"
 description = "Identify AI coding agents, desktop clients, SDKs and HTTP libraries from request headers, for observability."
 keywords = ["user-agent", "llm", "observability", "gateway", "classification"]
 categories = ["parser-implementations", "web-programming"]
@@ -20,6 +20,9 @@ custom-rules = []
 
 [dependencies]
 serde = { version = "1", default-features = false, features = ["derive", "std"], optional = true }
+
+[package.metadata.docs.rs]
+all-features = true
 
 [lints]
 workspace = true

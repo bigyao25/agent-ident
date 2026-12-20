@@ -9,6 +9,8 @@
 {"id":"charm.crush","kind":"app","name":"Crush","brand":"charm","product":"crush","vendor":"Charm","category":"coding_agent","homepage":"https://github.com/charmbracelet/crush"}
 {"id":"chatbox.chatbox","kind":"app","name":"Chatbox","brand":"chatbox","product":"chatbox","category":"chat_client","homepage":"https://github.com/chatboxai/chatbox"}
 {"id":"cherry_studio.cherry_studio","kind":"app","name":"Cherry Studio","brand":"cherry_studio","product":"cherry_studio","category":"chat_client","homepage":"https://github.com/CherryHQ/cherry-studio"}
+{"id":"claude.code","kind":"app","name":"Claude Code","brand":"claude","product":"code","vendor":"Anthropic","category":"coding_agent"}
+{"id":"claude_agent_sdk","kind":"sdk","name":"Claude Agent SDK","vendor":"Anthropic"}
 {"id":"cline.cline","kind":"app","name":"Cline","brand":"cline","product":"cline","category":"coding_agent","homepage":"https://github.com/cline/cline"}
 {"id":"codex.codex","kind":"app","name":"Codex","brand":"codex","product":"codex","vendor":"OpenAI","category":"coding_agent","homepage":"https://github.com/openai/codex"}
 {"id":"continue.continue","kind":"app","name":"Continue","brand":"continue","product":"continue","category":"coding_agent","homepage":"https://github.com/continuedev/continue"}

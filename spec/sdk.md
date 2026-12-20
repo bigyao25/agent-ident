@@ -1,6 +1,6 @@
 # SDK interface
 
-Status: normative for the 0.1 series of the Rust crate and the Python package.
+Status: normative for format version 1 and the 0.x series of the Rust crate and the Python package.
 
 Both SDKs implement [matching.md](matching.md), [resolution.md](resolution.md)
 and [output.md](output.md) independently and are checked against the same
@@ -37,7 +37,7 @@ JSON in output.md. Optional feature `custom-rules` (unstable) allows adding
 rules on top of the built-in ruleset.
 
 ```rust
-pub const RULESET_VERSION: &str;   // e.g. "0.1.0"
+pub const RULESET_VERSION: &str;   // e.g. "0.4.0"
 pub const FORMAT_VERSION: u32;     // 1
 
 /// Convenience: extract, match and resolve in one call.
@@ -156,7 +156,7 @@ Supports CPython 3.10+ and PyPy 3.10+. No runtime dependencies. Typed
 (`py.typed`); passes `mypy --strict`.
 
 ```python
-RULESET_VERSION: str          # e.g. "0.1.0"
+RULESET_VERSION: str          # e.g. "0.4.0"
 FORMAT_VERSION: int           # 1
 
 HeadersInput = Iterable[tuple[str | bytes, str | bytes]] | Mapping[str | bytes, str | bytes]
