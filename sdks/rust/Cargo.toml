@@ -21,6 +21,9 @@ custom-rules = []
 [dependencies]
 serde = { version = "1", default-features = false, features = ["derive", "std"], optional = true }
 
+[package.metadata.docs.rs]
+all-features = true
+
 [lints]
 workspace = true
 
