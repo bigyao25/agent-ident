@@ -96,7 +96,7 @@ fn rows(path: &str, name: &str, key: &str) -> Result<Vec<V>> {
         let Strict(v) = serde_json::from_str(line).map_err(|e| format!("{at}: {e}"))?;
         validator
             .validate(&v)
-            .map_err(|e| format!("{at} {}: {e}", e.instance_path))?;
+            .map_err(|e| format!("{at} {}: {e}", e.instance_path()))?;
         if !key.is_empty() {
             let id = text(&v[key]);
             if !seen.insert(id.to_owned()) || name != "cases" && id < prev.as_str() {

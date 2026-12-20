@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/bigyao25/agent-ident/schema/vocab.schema.json",
+  "$id": "https://github.com/hy-ty/agent-ident/schema/vocab.schema.json",
   "title": "agent-ident vocabulary",
   "type": "object",
   "additionalProperties": false,

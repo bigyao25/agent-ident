@@ -6,7 +6,6 @@ on:
         description: Version to release (must equal both package versions and data/manifest.json)
         required: true
         type: string
-        default: '0.1.0'
       dry_run:
         description: Validate only; do not publish or create a tag
         type: boolean
@@ -135,7 +134,7 @@ jobs:
         with:
           toolchain: stable
       - run: cargo xtask release-check --copy-licenses ${{ inputs.publish_crate != inputs.publish_pypi && '--resume' || '' }}
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
       - working-directory: sdks/python
@@ -143,7 +142,7 @@ jobs:
           python -m pip install build twine
           python -m build
           twine check --strict dist/*
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: python-dist
           path: sdks/python/dist/

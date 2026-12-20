@@ -3,4 +3,4 @@ pub(crate) mod products;
 pub(crate) mod rules;
 pub(crate) mod vocab;
 
-pub(crate) const RULESET_VERSION: &str = "0.1.0";
+pub(crate) const RULESET_VERSION: &str = "0.4.0";
