@@ -7,6 +7,12 @@ API and Evidence.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-21
+
+This release is the first since 0.3.1 and adds six coding-agent client rules,
+42 new fixtures and 14 verified sources: 47 products, 60 rules, 65 sources and
+292 fixtures.
+
 ### Rules
 
 - Added DeepSeek Harness (app `deepseek.dsh`, category `coding_agent`),
