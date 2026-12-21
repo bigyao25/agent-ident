@@ -13,8 +13,8 @@
   "version_syntax": "semverish_v1",
   "files": {
     "vocab.json": "sha256:5c9c1a523f6b8b230d043ebaae45243606f51622580ef193f0e3ae919028a583",
-    "products.jsonl": "sha256:482f4b1cacb62def594eba184c2d86d58b3e3330cae603dd46977b31642b5929",
-    "rules.jsonl": "sha256:26168882e2008c37ddf36ad1a1c20694089f759f5370bfcdde40318a45c9502e",
-    "sources.jsonl": "sha256:53e77f2b71ee49d6f9f2c8b8915b6a9e85574f33eeb91a2a784265ece0b352d4"
+    "products.jsonl": "sha256:30092c2442ea4649e66dacab0663aced4f3f5dbebe189ccdaa5cc2463ae5e911",
+    "rules.jsonl": "sha256:bf86d694fcb3c3baa8b813f0d83bba2bebc816b3afeb65e7e072e7320189a5cd",
+    "sources.jsonl": "sha256:b28510b501d7ac47c6e9b6c4eebe3ce266ec4df339d54d1f5b3a9b45c11f48a9"
   }
 }

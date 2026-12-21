@@ -9,11 +9,75 @@ API and Evidence.
 
 ### Rules
 
+- Added DeepSeek Harness (app `deepseek.dsh`, category `coding_agent`),
+  Gemini CLI (`google.gemini_cli`), Kimi Code (`kimi.kimi_code`), oh-my-pi
+  (`omp.omp`) and Grok Build (`xai.grok_build`): five rules, all anchored on
+  the `user-agent` header, the only allow-listed header these clients send on
+  model requests. The ruleset now has 59 rules over 26 apps, 10 SDKs and 10
+  HTTP libraries.
+  - `deepseek.dsh.ua` (medium): product `deepseek-harness`, version from the
+    single-segment product suffix; an attached `(+<url>)` comment and a
+    trailing `dsh-profile/<profile>` token are ignored.
+  - `google.gemini_cli.ua` (medium): product tokens `GeminiCLI` and the
+    enumerated `GeminiCLI-<clientName>` forms (`tui`, `cli-command`,
+    `a2a-server`, `acp` and `acp-<ide>` for the detected IDEs); suffix is
+    `<version>/<model>`, version from the first segment. VS Code traffic sends
+    `CloudCodeVSCode` and is not matched. Versions longer than 32 bytes are
+    omitted by the normal version rule.
+  - `kimi.kimi_code.ua` (medium): product `kimi-code-cli`, version from the
+    suffix; an optional `(web)` comment is ignored. The older `KimiCLI`
+    product remains on `kimi.kimi_cli`.
+  - `omp.omp.ua` (medium): product `omp`, version from the suffix. The fork
+    sends its own token and does not match the `pi` rule.
+  - `xai.grok_build.ua` (medium): product `grok-shell`, version from the
+    suffix; an origin product may precede the `grok-shell` token in the same
+    User-Agent. `x-grok-client-identifier` is outside the allow-list and is
+    not used.
+- The new rules use only the existing `ua_product` operator, so
+  `manifest.operators` and the allow-list are unchanged.
+
 ### Behavior changes
+
+- Requests whose User-Agent contains one of the five product tokens above
+  were `unknown` and are now `matched` with the corresponding app. All 250
+  existing fixtures keep their results. 31 fixtures were added: ten
+  non-synthetic positives documented by the pinned sources and 21 synthetic
+  boundary, variant and near-miss cases.
+  - Added positives (non-synthetic): `dsh-ua`, `dsh-profile-desktop`,
+    `dsh-profile-escaped`, `omp-ua`, `gemini-cli-tui`,
+    `gemini-cli-acp-cursor`, `gemini-cli-a2a-server`, `kimi-code-ua`,
+    `grok-build-ua`, `grok-build-voice-ua`.
+  - Added synthetic variants: `omp-identity-comment`, `omp-pi-distinct`,
+    `gemini-cli-short-version`, `kimi-code-web-suffix`,
+    `grok-build-origin-prefixed`.
+  - Added synthetic negatives: `near-dsh-snapshot-token`,
+    `near-dsh-bare-name`, `near-dsh-extra-suffix-segment`,
+    `near-omp-prefixed`, `near-omp-extra-suffix-segment`,
+    `near-gemini-missing-model`, `near-gemini-acp-vscode-token`,
+    `near-gemini-empty-model-segment`, `gemini-cloudcode-vscode-proxy`,
+    `near-kimi-code-suffixed`, `near-kimi-code-extra-suffix-segment`,
+    `near-kimi-code-msh-headers-only`, `near-grok-shell-suffixed`,
+    `near-grok-shell-missing-slash`, `near-grok-shell-in-comment`,
+    `near-grok-pager-token`.
 
 ### API
 
+- The Rust and Python APIs are unchanged. Both SDKs report ruleset version
+  `0.4.0`.
+- The Rust `custom-rules` feature remains unstable (`spec/sdk.md` §2.1).
+
 ### Evidence
+
+- Added 13 verified `source_code` sources pinned to public commits and
+  checked by code review on 2026-12-21:
+  - DeepSeek Harness: `dsh-attribution-src`, `dsh-profile-src`,
+    `dsh-streaming-doc`.
+  - Gemini CLI: `gemini-content-generator-src`, `gemini-cli-config-src`,
+    `gemini-detect-ide-src`, `gemini-a2a-config-src`.
+  - Kimi Code: `kimi-code-app-src`, `kimi-code-identity-src`.
+  - oh-my-pi: `omp-dirs-src`, `omp-inference-headers-src`.
+  - Grok Build: `grok-build-client-src`, `grok-build-pager-src`.
+- 64 sources, all verified.
 
 ## [0.3.1] - 2026-12-21
 
