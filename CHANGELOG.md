@@ -7,8 +7,6 @@ API and Evidence.
 
 ## [Unreleased]
 
-## [0.4.0] - 2026-12-21
-
 ### Rules
 
 - Added DeepSeek Harness (app `deepseek.dsh`, category `coding_agent`),
@@ -65,7 +63,7 @@ API and Evidence.
 ### API
 
 - The Rust and Python APIs are unchanged. Both SDKs report ruleset version
-  `0.4.0`.
+  `0.4.1`.
 - The Rust `custom-rules` feature remains unstable (`spec/sdk.md` §2.1).
 
 ### Evidence

@@ -134,7 +134,7 @@ policy. During the 0.x series:
   patch releases.
 
 Pin the minor series you test against, for example `agent-ident = "~0.4"` in
-`Cargo.toml` or `agent-ident~=0.4.0` in `requirements.txt`, and review
+`Cargo.toml` or `agent-ident~=0.4.1` in `requirements.txt`, and review
 [`CHANGELOG.md`](CHANGELOG.md) before upgrading.
 
 ## Status
