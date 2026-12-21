@@ -18,6 +18,7 @@
 {"id":"curl","kind":"http","name":"curl"}
 {"id":"deepseek.dsh","kind":"app","name":"DeepSeek Harness","brand":"deepseek","product":"dsh","vendor":"DeepSeek","category":"coding_agent","homepage":"https://github.com/deepseek-ai/deepseek-harness"}
 {"id":"go_http_client","kind":"http","name":"Go net/http"}
+{"id":"google.antigravity_cli","kind":"app","name":"Antigravity CLI","brand":"google","product":"antigravity_cli","vendor":"Google","category":"coding_agent","homepage":"https://antigravity.google"}
 {"id":"google.gemini_cli","kind":"app","name":"Gemini CLI","brand":"google","product":"gemini_cli","vendor":"Google","category":"coding_agent","homepage":"https://github.com/google-gemini/gemini-cli"}
 {"id":"google_genai","kind":"sdk","name":"Google Gen AI SDK","vendor":"Google"}
 {"id":"hermes.hermes_agent","kind":"app","name":"Hermes Agent","brand":"hermes","product":"hermes_agent","vendor":"Nous Research","category":"automation","homepage":"https://github.com/NousResearch/hermes-agent"}
