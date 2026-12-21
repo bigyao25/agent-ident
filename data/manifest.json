@@ -14,7 +14,7 @@
   "files": {
     "vocab.json": "sha256:5c9c1a523f6b8b230d043ebaae45243606f51622580ef193f0e3ae919028a583",
     "products.jsonl": "sha256:abedc1fe111b8c358320ba562fb49fdfead5cac852ac0e40f00edfb44cfa6bb2",
-    "rules.jsonl": "sha256:7841cfb5b5b30cd74186fa7e6857f64f41c05f75d716315a0f89fa8c4f33365a",
+    "rules.jsonl": "sha256:c2847bec0ea179b5be3e1ad2537167dabfde609d16c8ea33eecb7fcd80a7c7d1",
     "sources.jsonl": "sha256:cfa701ea5048080c0e0dffa0191837b02a80e00e0ed1be1aa52e10fa5318e583"
   }
 }
