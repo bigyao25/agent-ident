@@ -7,6 +7,8 @@ API and Evidence.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-21
+
 ### Rules
 
 - Added DeepSeek Harness (app `deepseek.dsh`, category `coding_agent`),
