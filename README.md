@@ -78,13 +78,13 @@ Rust result types implement `Serialize` when the `serde` feature is enabled.
 
 ## Supported clients
 
-The ruleset is data-driven. The current snapshot covers 46 products listed in
+The ruleset is data-driven. The current snapshot covers 47 products listed in
 [`data/products.jsonl`](data/products.jsonl) (ids, metadata and the
 authoritative list):
 
 | Kind | Count | Products |
 |---|---|---|
-| App | 26 | AnythingLLM, Chatbox, Cherry Studio, Claude Code, Cline, Codex, Continue, Crush, DeepSeek Harness, Gemini CLI, GitHub Copilot Chat, Grok Build, Hermes Agent, Jan, Kilo Code, Kimi CLI, Kimi Code, Kode, LobeChat, oh-my-pi, OpenClaw, OpenCode, pi, Qwen Code, Roo Code, Zed |
+| App | 27 | Antigravity CLI, AnythingLLM, Chatbox, Cherry Studio, Claude Code, Cline, Codex, Continue, Crush, DeepSeek Harness, Gemini CLI, GitHub Copilot Chat, Grok Build, Hermes Agent, Jan, Kilo Code, Kimi CLI, Kimi Code, Kode, LobeChat, oh-my-pi, OpenClaw, OpenCode, pi, Qwen Code, Roo Code, Zed |
 | SDK | 10 | Anthropic Go, Anthropic Java, Anthropic JS/TS, Anthropic Python, Claude Agent SDK, Google Gen AI SDK, OpenAI Go, OpenAI Java, OpenAI JS/TS, OpenAI Python |
 | HTTP library | 10 | aiohttp, axios, Bun fetch, curl, Go net/http, HTTPX, Java HttpClient, Postman, Requests, reqwest |
 

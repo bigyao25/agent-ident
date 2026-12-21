@@ -23,6 +23,7 @@ pub(crate) static PRODUCTS: &[Product] = &[
     Product { id: "curl", category: None, language: None, stainless_lang: None },
     Product { id: "deepseek.dsh", category: Some("coding_agent"), language: None, stainless_lang: None },
     Product { id: "go_http_client", category: None, language: None, stainless_lang: None },
+    Product { id: "google.antigravity_cli", category: Some("coding_agent"), language: None, stainless_lang: None },
     Product { id: "google.gemini_cli", category: Some("coding_agent"), language: None, stainless_lang: None },
     Product { id: "google_genai", category: None, language: None, stainless_lang: None },
     Product { id: "hermes.hermes_agent", category: Some("automation"), language: None, stainless_lang: None },

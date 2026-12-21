@@ -13,11 +13,19 @@ API and Evidence.
   Gemini CLI (`google.gemini_cli`), Kimi Code (`kimi.kimi_code`), oh-my-pi
   (`omp.omp`) and Grok Build (`xai.grok_build`): five rules, all anchored on
   the `user-agent` header, the only allow-listed header these clients send on
-  model requests. The ruleset now has 59 rules over 26 apps, 10 SDKs and 10
-  HTTP libraries.
+  model requests. Added Antigravity CLI (app `google.antigravity_cli`,
+  category `coding_agent`): one rule anchored on the `user-agent` header;
+  Antigravity CLI sent only `User-Agent` among allow-listed headers on the
+  captured control-plane requests. The ruleset now has 60 rules over 27 apps,
+  10 SDKs and 10 HTTP libraries.
   - `deepseek.dsh.ua` (medium): product `deepseek-harness`, version from the
     single-segment product suffix; an attached `(+<url>)` comment and a
     trailing `dsh-profile/<profile>` token are ignored.
+  - `google.antigravity_cli.ua` (medium): product `antigravity`; suffix has
+    two segments, observed only as `cli/<version>`, and any two-segment suffix
+    matches with its second segment reported as the version. The
+    semicolon-separated metadata comment is ignored. The capture covers
+    signed-in control-plane requests; no model inference endpoint was reached.
   - `google.gemini_cli.ua` (medium): product tokens `GeminiCLI` and the
     enumerated `GeminiCLI-<clientName>` forms (`tui`, `cli-command`,
     `a2a-server`, `acp` and `acp-<ide>` for the detected IDEs); suffix is
@@ -38,19 +46,24 @@ API and Evidence.
 
 ### Behavior changes
 
-- Requests whose User-Agent contains one of the five product tokens above
+- Requests whose User-Agent contains one of the six product tokens above
   were `unknown` and are now `matched` with the corresponding app. All 250
-  existing fixtures keep their results. 31 fixtures were added: ten
-  non-synthetic positives documented by the pinned sources and 21 synthetic
-  boundary, variant and near-miss cases.
-  - Added positives (non-synthetic): `dsh-ua`, `dsh-profile-desktop`,
-    `dsh-profile-escaped`, `omp-ua`, `gemini-cli-tui`,
+  existing fixtures keep their results. 42 fixtures were added: eleven
+  non-synthetic positives documented by the pinned or captured sources and 31
+  synthetic boundary, variant and near-miss cases.
+  - Added positives (non-synthetic): `antigravity-cli-ua`, `dsh-ua`,
+    `dsh-profile-desktop`, `dsh-profile-escaped`, `omp-ua`, `gemini-cli-tui`,
     `gemini-cli-acp-cursor`, `gemini-cli-a2a-server`, `kimi-code-ua`,
     `grok-build-ua`, `grok-build-voice-ua`.
-  - Added synthetic variants: `omp-identity-comment`, `omp-pi-distinct`,
-    `gemini-cli-short-version`, `kimi-code-web-suffix`,
-    `grok-build-origin-prefixed`.
-  - Added synthetic negatives: `near-dsh-snapshot-token`,
+  - Added synthetic variants and boundary cases:
+    `antigravity-cli-version-variant`, `antigravity-unobserved-channel`,
+    `omp-identity-comment`, `omp-pi-distinct`, `gemini-cli-short-version`,
+    `kimi-code-web-suffix`, `grok-build-origin-prefixed`.
+  - Added synthetic negatives: `near-antigravity-gemini-acp-token`,
+    `near-antigravity-gemini-short`, `near-antigravity-single-suffix`,
+    `near-antigravity-case`, `near-antigravity-extra-suffix-segment`,
+    `near-antigravity-in-comment`, `near-antigravity-prefixed`,
+    `near-antigravity-generic-genai-sdk`, `near-dsh-snapshot-token`,
     `near-dsh-bare-name`, `near-dsh-extra-suffix-segment`,
     `near-omp-prefixed`, `near-omp-extra-suffix-segment`,
     `near-gemini-missing-model`, `near-gemini-acp-vscode-token`,
@@ -77,7 +90,14 @@ API and Evidence.
   - Kimi Code: `kimi-code-app-src`, `kimi-code-identity-src`.
   - oh-my-pi: `omp-dirs-src`, `omp-inference-headers-src`.
   - Grok Build: `grok-build-client-src`, `grok-build-pager-src`.
-- 64 sources, all verified.
+- Added verified self-capture source `maintainer-loopback-2026-12-antigravity`:
+  headers recorded on 2026-12-21 by a maintainer running the official
+  Antigravity CLI 1.6.1 signed in with a Google OAuth consumer account
+  against a self-controlled loopback endpoint that returned HTTP 400 and
+  forwarded nothing. The CLI sent 9 control-plane requests; the only
+  allow-listed header was `User-Agent`, identical on all 9 requests. No model
+  inference endpoint was reached.
+- 65 sources, all verified.
 
 ## [0.3.1] - 2026-12-21
 
